@@ -131,8 +131,8 @@ curl -X POST localhost:8087/admin/api/keys \
 
 ## Docs
 
-- `docs/USAGE.md` — _stage 4: quickstart + integration examples
-  verified against the live API._
+- `docs/USAGE.md` — quickstart + integration examples,
+  verified against the live API.
 
 ## Stack
 
