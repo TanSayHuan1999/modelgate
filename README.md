@@ -22,7 +22,7 @@ the things a platform team actually needs on top of raw model APIs:
 Providers: Google Gemini (native API, translated) and any
 OpenAI-compatible upstream (configurable base URL).
 
-**Live demo:** _stage 3 — will run at modelgate.eveningstack.com_
+**Live demo:** https://modelgate.eveningstack.com — try it with the public demo key in [docs/USAGE.md](docs/USAGE.md)
 
 **Demo video:** _stage 4_
 
