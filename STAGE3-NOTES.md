@@ -19,3 +19,5 @@
   a bad key -> 401 with an OpenAI-shaped error body.
 - The seeded routes on the server are the code defaults
   (fast / smart / cachedfast on the gemini-3.5 models).
+- CI activated 2026-12-15 via the GitHub web UI (commit 6173185);
+  run #1 passed in 47s. ci.yml.pending removed afterwards.
