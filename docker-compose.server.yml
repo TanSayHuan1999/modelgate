@@ -1,0 +1,12 @@
+# Server override for vps-1 (Hetzner) — modelgate as a tenant on
+# 127.0.0.1:8086, behind Caddy at modelgate.eveningstack.com.
+# Secrets live in /srv/modelgate/.env (DB_PASSWORD, compose
+# interpolation only) and /srv/modelgate/env (GEMINI_API_KEY,
+# ADMIN_TOKEN — read by the app via env_file in the base file).
+# Neither file is committed.
+services:
+  db:
+    ports: !override []
+
+  app:
+    ports: !override ["127.0.0.1:8086:8087"]

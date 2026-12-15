@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: modelgate
-      POSTGRES_PASSWORD: modelgate
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-modelgate}
       POSTGRES_DB: modelgate
     ports:
       - "5437:5432"
@@ -17,11 +17,12 @@ services:
 
   app:
     build: .
+    env_file:
+      - path: ./env
+        required: false
     environment:
-      DATABASE_URL: postgres://modelgate:modelgate@db:5432/modelgate?sslmode=disable
+      DATABASE_URL: postgres://modelgate:${DB_PASSWORD:-modelgate}@db:5432/modelgate?sslmode=disable
       PORT: "8087"
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-}
       OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
     ports:

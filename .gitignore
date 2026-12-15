@@ -1,3 +1,6 @@
 /modelgate
 /stubupstream
 *.log
+
+# local secrets (compose env_file)
+env
