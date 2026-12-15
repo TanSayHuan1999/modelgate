@@ -19,9 +19,9 @@ type echoProvider struct{ name string }
 func (e echoProvider) Name() string { return e.name }
 func (e echoProvider) Complete(_ context.Context, req provider.Request) (*provider.Result, error) {
 	return &provider.Result{
-		Content: "echo:" + req.Messages[len(req.Messages)-1].Content,
+		Content:      "echo:" + req.Messages[len(req.Messages)-1].Content,
 		FinishReason: "stop",
-		Usage: provider.Usage{PromptTokens: 3, CompletionTokens: 2},
+		Usage:        provider.Usage{PromptTokens: 3, CompletionTokens: 2},
 	}, nil
 }
 func (e echoProvider) Stream(_ context.Context, req provider.Request, ch chan<- provider.StreamEvent) error {

@@ -14,6 +14,8 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/TanSayHuan1999/modelgate/internal/gateway"
 	"github.com/TanSayHuan1999/modelgate/internal/provider"
@@ -24,6 +26,10 @@ type Server struct {
 	Gateway    *gateway.Gateway
 	Store      store.Store
 	AdminToken string
+
+	// Admin-UI sessions (in-memory; a restart logs everyone out).
+	sessionsMu sync.Mutex
+	sessions   map[string]time.Time
 }
 
 func (s *Server) Routes() http.Handler {
@@ -45,11 +51,11 @@ func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 // ---- OpenAI wire shapes -------------------------------------------------
 
 type chatRequestBody struct {
-	Model       string          `json:"model"`
-	Messages    []wireMessage   `json:"messages"`
-	Temperature *float64        `json:"temperature"`
-	MaxTokens   *int            `json:"max_tokens"`
-	Stream      bool            `json:"stream"`
+	Model         string        `json:"model"`
+	Messages      []wireMessage `json:"messages"`
+	Temperature   *float64      `json:"temperature"`
+	MaxTokens     *int          `json:"max_tokens"`
+	Stream        bool          `json:"stream"`
 	StreamOptions *struct {
 		IncludeUsage bool `json:"include_usage"`
 	} `json:"stream_options"`

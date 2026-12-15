@@ -67,12 +67,12 @@ type CacheEntry struct {
 
 // Dashboard aggregates for the admin UI.
 type Dashboard struct {
-	RequestsToday int
-	TokensToday   int64
-	EstSpendToday float64
-	ErrorsToday   int
-	CacheHitsToday int
-	SpendByRoute  []SpendRow
+	RequestsToday   int
+	TokensToday     int64
+	EstSpendToday   float64
+	ErrorsToday     int
+	CacheHitsToday  int
+	SpendByRoute    []SpendRow
 	SpendByProvider []SpendRow
 }
 

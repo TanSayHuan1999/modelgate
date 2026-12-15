@@ -54,8 +54,8 @@ type geminiGenConfig struct {
 }
 
 type geminiRequest struct {
-	SystemInstruction *geminiContent  `json:"systemInstruction,omitempty"`
-	Contents          []geminiContent `json:"contents"`
+	SystemInstruction *geminiContent   `json:"systemInstruction,omitempty"`
+	Contents          []geminiContent  `json:"contents"`
 	GenerationConfig  *geminiGenConfig `json:"generationConfig,omitempty"`
 }
 

@@ -48,7 +48,7 @@ func main() {
 			for _, delta := range []string{"STUB UPSTREAM ", "RESPONSE (test double)"} {
 				chunk := map[string]any{
 					"id": "chatcmpl-stub", "object": "chat.completion.chunk",
-					"model": body.Model,
+					"model":   body.Model,
 					"choices": []map[string]any{{"index": 0, "delta": map[string]string{"content": delta}, "finish_reason": nil}},
 				}
 				raw, _ := json.Marshal(chunk)

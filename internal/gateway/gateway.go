@@ -52,14 +52,14 @@ type ChatRequest struct {
 // ChatResponse is the normalised completion the HTTP layer renders
 // back into the OpenAI wire shape.
 type ChatResponse struct {
-	Content       string
-	FinishReason  string
-	Usage         provider.Usage
-	Provider      string
-	Model         string // provider model actually used
-	Route         string // route name, or "direct" for passthrough
-	CacheHit      bool
-	FallbackUsed  bool
+	Content      string
+	FinishReason string
+	Usage        provider.Usage
+	Provider     string
+	Model        string // provider model actually used
+	Route        string // route name, or "direct" for passthrough
+	CacheHit     bool
+	FallbackUsed bool
 }
 
 // target is a resolved call destination.
@@ -164,6 +164,13 @@ func (g *Gateway) Complete(ctx context.Context, key *store.APIKey, req ChatReque
 		return nil, err
 	}
 
+	if t.cacheEnabled {
+		if resp, hit := g.cacheLookup(ctx, t, req); hit {
+			g.writeLog(ctx, key, t, resp, 0, "ok", "", false)
+			return resp, nil
+		}
+	}
+
 	start := g.Now()
 	res, usedProvider, usedModel, fellBack, callErr := g.callWithFallback(ctx, t, provider.Request{
 		Model: t.model, Messages: req.Messages,
@@ -180,6 +187,9 @@ func (g *Gateway) Complete(ctx context.Context, key *store.APIKey, req ChatReque
 	out.FinishReason = res.FinishReason
 	out.Usage = res.Usage
 	g.writeLog(ctx, key, t, out, latency, "ok", "", fellBack)
+	if t.cacheEnabled {
+		g.cacheStore(ctx, t, req, out)
+	}
 	return out, nil
 }
 
@@ -255,7 +265,7 @@ func (g *Gateway) writeLog(ctx context.Context, key *store.APIKey, t *target, re
 // Temperature/max_tokens are deliberately NOT part of the key.
 func cacheKeyFor(route string, messages []provider.Message) string {
 	raw, _ := json.Marshal(struct {
-		Route    string            `json:"route"`
+		Route    string             `json:"route"`
 		Messages []provider.Message `json:"messages"`
 	}{route, messages})
 	sum := sha256.Sum256(raw)
