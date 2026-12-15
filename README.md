@@ -24,7 +24,9 @@ OpenAI-compatible upstream (configurable base URL).
 
 **Live demo:** https://modelgate.eveningstack.com — try it with the public demo key in [docs/USAGE.md](docs/USAGE.md)
 
-**Demo video:** _stage 4_
+## Demo
+
+https://github.com/user-attachments/assets/07a17624-34d6-4dcb-8cb2-0263e5893ab3
 
 ## How it works
 
