@@ -1,5 +1,9 @@
 # modelgate
 
+Every AI app talks to AI models differently, costs run away, and when a provider fails the app fails with it.
+The plumbing behind AI products, with spending under control.
+One shared doorway for all models — if one provider fails, requests switch to a backup automatically, and every access key carries a hard monthly cap (the public demo key: 200,000 tokens a month, then it stops).
+
 **One endpoint for every model.**
 
 modelgate is a self-hosted LLM gateway with an OpenAI-compatible API.
